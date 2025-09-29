@@ -1,11 +1,11 @@
-import type { IdbMode, IdbTransactionMode, IdbType } from "./types.ts";
+import type { IdbMode, IdbType } from "./types.ts";
 import { requestToPromise } from "./utils.ts";
 
 export class IdbCursor<
   out T,
-  out Mode extends IdbTransactionMode = IdbMode.Readonly,
+  out Mode extends IdbMode = IdbMode.Readonly,
 > implements IdbType<Omit<IDBCursorWithValue, "request" | "source">> {
-  static async from<T, Mode extends IdbTransactionMode>(
+  static async from<T, Mode extends IdbMode>(
     request: IDBRequest<IDBCursor | null>,
   ): Promise<IdbCursor<T, Mode> | null> {
     const cursor = await requestToPromise(request);

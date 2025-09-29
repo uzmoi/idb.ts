@@ -1,5 +1,5 @@
 import { IdbCursor } from "./cursor.ts";
-import type { IdbMode, IdbTransactionMode, IdbType } from "./types.ts";
+import type { IdbMode, IdbType } from "./types.ts";
 import { requestToPromise } from "./utils.ts";
 
 export type IdbQuery = IDBValidKey | IDBKeyRange;
@@ -7,7 +7,7 @@ export type IdbQuery = IDBValidKey | IDBKeyRange;
 export abstract class IdbStore<
   out S extends IDBObjectStore | IDBIndex,
   out T,
-  out Mode extends IdbTransactionMode,
+  out Mode extends IdbMode,
 > implements IdbType<IDBObjectStore | IDBIndex> {
   /** @ignore */
   constructor(protected readonly _inner: S) {}
@@ -59,7 +59,7 @@ export abstract class IdbStore<
 
 export class IdbObjectStore<
   out T,
-  out Mode extends IdbTransactionMode = IdbMode.Readonly,
+  out Mode extends IdbMode = IdbMode.Readonly,
 > extends IdbStore<IDBObjectStore, T, Mode>
   implements IdbType<Omit<IDBObjectStore, "transaction">> {
   get autoIncrement(): boolean {
@@ -120,7 +120,7 @@ export class IdbObjectStore<
 
 export class IdbIndex<
   out T,
-  out Mode extends IdbTransactionMode = IdbMode.Readonly,
+  out Mode extends IdbMode = IdbMode.Readonly,
 > extends IdbStore<IDBIndex, T, Mode>
   implements IdbType<Omit<IDBIndex, "objectStore">> {
   get unique(): boolean {

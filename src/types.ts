@@ -16,8 +16,7 @@ export declare namespace IdbMode {
   }
 }
 
-export type IdbTransactionMode =
-  IdbTransactionModeMap[keyof IdbTransactionModeMap];
+export type IdbMode = IdbTransactionModeMap[keyof IdbTransactionModeMap];
 
 export interface IdbTransactionModeMap {
   readonly: IdbMode.Readonly;
