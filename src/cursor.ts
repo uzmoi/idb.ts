@@ -12,8 +12,11 @@ export class IdbCursor<
     return cursor && new IdbCursor(cursor);
   }
 
-  /** @ignore */
-  private constructor(private readonly _inner: IDBCursor) {}
+  constructor(private readonly _inner: IDBCursor) {}
+
+  get inner(): IDBCursor {
+    return this._inner;
+  }
 
   get direction(): IDBCursorDirection {
     return this._inner.direction;

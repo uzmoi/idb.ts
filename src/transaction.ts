@@ -5,8 +5,11 @@ export class IdbTransaction<
   out T,
   out Mode extends IdbMode = IdbMode.Readonly,
 > implements IdbType<Omit<IDBTransaction, "error" | "db">> {
-  /** @ignore */
   constructor(private readonly _inner: IDBTransaction) {}
+
+  get inner(): IDBTransaction {
+    return this._inner;
+  }
 
   get mode(): IDBTransactionMode {
     return this._inner.mode;

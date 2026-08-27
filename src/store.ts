@@ -9,8 +9,11 @@ export abstract class IdbStore<
   out T,
   out Mode extends IdbMode,
 > implements IdbType<IDBObjectStore | IDBIndex> {
-  /** @ignore */
   constructor(protected readonly _inner: S) {}
+
+  get inner(): S {
+    return this._inner;
+  }
 
   get name(): string {
     return this._inner.name;

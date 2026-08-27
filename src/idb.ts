@@ -16,8 +16,11 @@ export class Idb<out T>
     await requestToPromise(req);
   }
 
-  /** @ignore */
-  private constructor(private readonly _inner: IDBDatabase) {}
+  constructor(private readonly _inner: IDBDatabase) {}
+
+  get inner(): IDBDatabase {
+    return this._inner;
+  }
 
   get name(): string {
     return this._inner.name;
