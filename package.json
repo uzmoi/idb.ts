@@ -11,6 +11,7 @@
   },
   "sideEffects": false,
   "scripts": {
+    "build": "tsdown",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -25,12 +26,13 @@
   },
   "homepage": "https://github.com/uzmoi/idb.ts#readme",
   "dependencies": {
-    "@uzmoi/ut": "^0.1.1"
+    "@uzmoi/ut": "^0.1.7"
   },
   "devDependencies": {
-    "cspell": "^9.0.0",
-    "lefthook": "^1.11.12",
-    "tsdown": "^0.15.5",
-    "typescript": "^5.8.3"
-  }
+    "cspell": "^10.7.0",
+    "lefthook": "^2.3.2",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@12.29.0"
 }

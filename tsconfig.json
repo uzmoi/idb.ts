@@ -1,11 +1,13 @@
 {
-  // tsconfig for tsup
   "include": ["src"],
   "exclude": ["**/*.test.ts"],
   "compilerOptions": {
+    "noEmit": true,
+    "module": "es2015",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "strict": true,
+    "declaration": true,
+    "isolatedDeclarations": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "lib": ["ESNext", "DOM", "DOM.Iterable"]

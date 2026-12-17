@@ -1,13 +1,9 @@
 {
   "useGitignore": true,
-  "ignorePaths": [
-    ".vscode",
-    "package.json",
-    "deno.json",
-    "deno.lock"
-  ],
+  "ignorePaths": ["package.json", "pnpm-lock.yaml"],
   "words": [
     "bivariance",
+    "lefthook",
     "uzmoi"
   ]
 }

@@ -15,14 +15,14 @@ jobs:
         with:
           sparse-checkout: |
             package.json
-            deno.json
+            jsr.json
           sparse-checkout-cone-mode: false
 
       - name: Read version
         id: version
         run: |
           NPM_VERSION=$(jq -er '"/v" + .version' package.json)
-          JSR_VERSION=$(jq -er '"/v" + .version' deno.json)
+          JSR_VERSION=$(jq -er '"/v" + .version' jsr.json)
           echo "npm-version=${NPM_VERSION}" >> $GITHUB_OUTPUT
           echo "jsr-version=${JSR_VERSION}" >> $GITHUB_OUTPUT
 
@@ -35,17 +35,11 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/setup@v3
 
-      - uses: denoland/setup-deno@v2
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
+      - run: pnpm build
 
-      - run: deno install
-      - run: deno run build
-
-      - run: npm publish
+      - run: pnpm publish
 
   publish-jsr:
     needs: version
