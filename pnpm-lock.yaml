@@ -184,10 +184,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@uzmoi/ut':
-        specifier: ^0.1.7
-        version: 0.1.7
     devDependencies:
       cspell:
         specifier: ^10.7.0
@@ -674,9 +670,6 @@ packages:
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
-
-  '@uzmoi/ut@0.1.7':
-    resolution: {integrity: sha512-ctw80jZlLYNBghwp68517OIXW7VaQrgZFa5sb+VtK/j1p9usAZKXUfxX0aNNYave+DjZaxmTrnxfBicdAEv9lw==}
 
   '@yuku-toolchain/darwin-arm64@0.30.1':
     resolution: {integrity: sha512-Z5HPRP/iE8PX60dhwCchXBrlX8uHEVKQoBGt9kpJhy0e0iuA00B4vvMabbiL3/DH17wVJoasEFnXGdH30T0/Qw==}
@@ -1390,8 +1383,6 @@ snapshots:
 
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
-
-  '@uzmoi/ut@0.1.7': {}
 
   '@yuku-toolchain/darwin-arm64@0.30.1':
     optional: true

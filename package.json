@@ -26,15 +26,12 @@
     "url": "https://github.com/uzmoi/idb.ts/issues"
   },
   "homepage": "https://github.com/uzmoi/idb.ts#readme",
-  "dependencies": {
-    "@uzmoi/ut": "^0.1.7"
-  },
+  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "cspell": "^10.7.0",
     "lefthook": "^2.3.2",
     "prettier": "^3.10.2",
     "tsdown": "^0.23.10",
     "typescript": "^7.0.2"
-  },
-  "packageManager": "pnpm@12.29.0"
+  }
 }

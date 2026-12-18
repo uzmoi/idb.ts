@@ -1,6 +1,9 @@
-import type { NormalizeObject } from "@uzmoi/ut/types";
 import { IdbTransaction } from "./transaction.ts";
-import type { IdbTransactionModeMap, IdbType } from "./types.ts";
+import type {
+  IdbTransactionModeMap,
+  IdbType,
+  NormalizeObject,
+} from "./types.ts";
 import { requestToPromise } from "./utils.ts";
 
 export class Idb<out T> implements IdbType<

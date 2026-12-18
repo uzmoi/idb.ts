@@ -2,6 +2,9 @@ import type { IdbCursor } from "./cursor.ts";
 import type { IdbIndex, IdbObjectStore } from "./store.ts";
 import type { IdbTransaction } from "./transaction.ts";
 
+export type NormalizeObject<T> =
+  T extends object ? { [P in keyof T]: T[P] } : T;
+
 export declare namespace IdbMode {
   interface Readonly {
     readonly read: unique symbol;
