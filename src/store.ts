@@ -19,7 +19,7 @@ export abstract class IdbStore<
     return this._inner.name;
   }
 
-  get keyPath(): string | string[] {
+  get keyPath(): string | string[] | null {
     return this._inner.keyPath;
   }
 
@@ -124,6 +124,12 @@ export class IdbIndex<out T, out Mode extends IdbMode = IdbMode.Readonly>
   extends IdbStore<IDBIndex, T, Mode>
   implements IdbType<Omit<IDBIndex, "objectStore">>
 {
+  // #type-only
+  get keyPath(): string | string[] {
+    return this._inner.keyPath;
+  }
+  // #end
+
   get unique(): boolean {
     return this._inner.unique;
   }
