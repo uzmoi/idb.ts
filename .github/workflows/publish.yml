@@ -10,9 +10,12 @@ jobs:
       npm-version: ${{ steps.version.outputs.npm-version }}
       jsr-version: ${{ steps.version.outputs.jsr-version }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           sparse-checkout: |
             package.json
             jsr.json
@@ -34,8 +37,9 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/setup@v3
+      - uses: actions/checkout@v7.0.1
+        with: { persist-credentials: false }
+      - uses: pnpm/setup@v3.2.0
 
       - run: pnpm build
 
@@ -49,9 +53,10 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with: { persist-credentials: false }
 
       # cspell:word denoland
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@v2.0.5
 
       - run: deno publish
