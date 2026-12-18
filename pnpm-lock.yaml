@@ -195,6 +195,9 @@ importers:
       lefthook:
         specifier: ^2.3.2
         version: 2.3.2
+      prettier:
+        specifier: ^3.10.2
+        version: 3.10.2
       tsdown:
         specifier: ^0.23.10
         version: 0.23.10(typescript@7.0.2)
@@ -910,6 +913,11 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+    engines: {node: '>=14'}
+    hasBin: true
+
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
 
@@ -1605,6 +1613,8 @@ snapshots:
   obug@3.0.0: {}
 
   picomatch@4.0.7: {}
+
+  prettier@3.10.2: {}
 
   quansync@1.0.0: {}
 

@@ -1,9 +1,5 @@
 {
   "useGitignore": true,
   "ignorePaths": ["package.json", "pnpm-lock.yaml"],
-  "words": [
-    "bivariance",
-    "lefthook",
-    "uzmoi"
-  ]
+  "words": ["bivariance", "lefthook", "uzmoi"]
 }

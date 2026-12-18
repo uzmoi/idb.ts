@@ -60,11 +60,10 @@ export abstract class IdbStore<
   }
 }
 
-export class IdbObjectStore<
-  out T,
-  out Mode extends IdbMode = IdbMode.Readonly,
-> extends IdbStore<IDBObjectStore, T, Mode>
-  implements IdbType<Omit<IDBObjectStore, "transaction">> {
+export class IdbObjectStore<out T, out Mode extends IdbMode = IdbMode.Readonly>
+  extends IdbStore<IDBObjectStore, T, Mode>
+  implements IdbType<Omit<IDBObjectStore, "transaction">>
+{
   get autoIncrement(): boolean {
     return this._inner.autoIncrement;
   }
@@ -121,11 +120,10 @@ export class IdbObjectStore<
   }
 }
 
-export class IdbIndex<
-  out T,
-  out Mode extends IdbMode = IdbMode.Readonly,
-> extends IdbStore<IDBIndex, T, Mode>
-  implements IdbType<Omit<IDBIndex, "objectStore">> {
+export class IdbIndex<out T, out Mode extends IdbMode = IdbMode.Readonly>
+  extends IdbStore<IDBIndex, T, Mode>
+  implements IdbType<Omit<IDBIndex, "objectStore">>
+{
   get unique(): boolean {
     return this._inner.unique;
   }
