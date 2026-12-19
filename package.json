@@ -9,6 +9,9 @@
     ".": "./dist/index.js",
     "./kvs": "./dist/kvs/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "format": "prettier . -c",
