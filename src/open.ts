@@ -7,7 +7,7 @@ interface OpenIdbOptions<T> {
   blocked?(this: IDBOpenDBRequest, event: IDBVersionChangeEvent): void;
   upgrade?(
     this: IDBOpenDBRequest,
-    idb: Idb<T>,
+    idb: Idb<T, IdbMode.VersionChange>,
     tx: IdbTransaction<T, IdbMode.VersionChange>,
     event: IDBVersionChangeEvent,
   ): void;
@@ -28,7 +28,7 @@ export const openIdb = async <T>(
 
   if (upgrade) {
     req.addEventListener("upgradeneeded", (event) => {
-      const idb = new Idb<T>(req.result);
+      const idb = new Idb<T, IdbMode.VersionChange>(req.result);
       const tx = new IdbTransaction<T, IdbMode.VersionChange>(req.transaction!);
       upgrade.call(req, idb, tx, event);
     });

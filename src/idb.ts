@@ -1,13 +1,19 @@
+import { IdbObjectStore } from "./store.ts";
 import { IdbTransaction } from "./transaction.ts";
 import type {
+  IdbMode,
   IdbTransactionModeMap,
   IdbType,
   NormalizeObject,
 } from "./types.ts";
 
-export class Idb<out T> implements IdbType<
+export class Idb<
+  out T,
+  out Mode extends IdbMode = IdbMode.ReadWrite,
+> implements IdbType<
   Omit<IDBDatabase, "createObjectStore" | "deleteObjectStore">
 > {
+  declare private readonly mode: Mode;
   constructor(private readonly _inner: IDBDatabase) {}
 
   get inner(): IDBDatabase {
@@ -28,6 +34,21 @@ export class Idb<out T> implements IdbType<
 
   close(): void {
     this._inner.close();
+  }
+
+  createObjectStore<StoreName extends Extract<keyof T, string>>(
+    this: Idb<T, IdbMode.VersionChange>,
+    name: StoreName,
+    options?: IDBObjectStoreParameters,
+  ): IdbObjectStore<T[StoreName], IdbMode.VersionChange> {
+    return new IdbObjectStore(this._inner.createObjectStore(name, options));
+  }
+
+  deleteObjectStore(
+    this: Idb<T, IdbMode.VersionChange>,
+    name: Extract<keyof T, string>,
+  ): void {
+    this._inner.deleteObjectStore(name);
   }
 
   transaction<
