@@ -43,7 +43,7 @@ jobs:
 
       - run: pnpm build
 
-      - run: pnpm publish
+      - run: pnpm stage publish
 
   publish-jsr:
     needs: version
