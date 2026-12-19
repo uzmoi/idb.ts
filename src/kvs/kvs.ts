@@ -18,8 +18,8 @@ export class Kvs<T> {
   }
 
   async has(query: IdbQuery): Promise<boolean> {
-    const value = await this.get(query);
-    return value !== undefined;
+    const count = await this.count(query);
+    return count > 0;
   }
 
   get(query: IdbQuery): Promise<T | undefined> {
