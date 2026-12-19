@@ -53,7 +53,7 @@ interface DeleteIdbOptions {
 
 export const deleteIdb = async (
   name: string,
-  { blocked }: DeleteIdbOptions,
+  { blocked }: DeleteIdbOptions = {},
 ): Promise<void> => {
   const req = indexedDB.deleteDatabase(name);
 
